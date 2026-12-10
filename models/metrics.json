@@ -1,0 +1,23 @@
+{
+  "TF-IDF + Logistic Regression": {
+    "test_accuracy": 1.0,
+    "test_macro_f1": 1.0,
+    "cv_macro_f1_mean": 0.9993,
+    "cv_macro_f1_std": 0.0014,
+    "hand_written_accuracy": 0.9286
+  },
+  "TF-IDF + Linear SVM": {
+    "test_accuracy": 1.0,
+    "test_macro_f1": 1.0,
+    "cv_macro_f1_mean": 1.0,
+    "cv_macro_f1_std": 0.0,
+    "hand_written_accuracy": 0.8929
+  },
+  "TF-IDF + Naive Bayes": {
+    "test_accuracy": 1.0,
+    "test_macro_f1": 1.0,
+    "cv_macro_f1_mean": 0.9986,
+    "cv_macro_f1_std": 0.0029,
+    "hand_written_accuracy": 0.8929
+  }
+}

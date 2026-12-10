@@ -1,0 +1,7 @@
+flask
+scikit-learn
+pandas
+joblib
+matplotlib
+# optional, for the embedding model in train_compare.py (about 90 MB download on first use):
+# sentence-transformers

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Helpdesk Admin Dashboard</title>
+<style>
+  :root { --bg:#f4f6fb; --card:#fff; --ink:#1c2333; --muted:#6b7385; --brand:#3b5bdb; --line:#e2e6f0; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--ink); }
+  .wrap { max-width:1100px; margin:0 auto; padding:20px 16px 40px; }
+  header { display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; }
+  h1 { font-size:20px; margin:0; } a { color:var(--brand); text-decoration:none; font-size:14px; }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; margin-bottom:16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; }
+  .kpi .v { font-size:28px; font-weight:650; } .kpi .l { color:var(--muted); font-size:13px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:12px; margin-bottom:16px; }
+  h2 { font-size:15px; margin:0 0 10px; }
+  .bar { display:flex; align-items:center; gap:8px; font-size:13px; margin:6px 0; }
+  .bar .n { width:110px; color:var(--muted); } .bar .t { flex:1; background:#edf0f8; border-radius:6px; height:14px; overflow:hidden; }
+  .bar .f { height:100%; background:var(--brand); } .bar .c { width:30px; text-align:right; }
+  .toolbar { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
+  select { padding:6px 10px; border:1px solid var(--line); border-radius:8px; }
+  table { width:100%; border-collapse:collapse; font-size:13px; } th,td { text-align:left; padding:8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--muted); font-weight:500; }
+  .tag { padding:2px 8px; border-radius:999px; font-size:12px; background:#edf0f8; }
+  .tag.high { background:#ffe3e3; color:#c92a2a; } .tag.medium { background:#fff0d6; color:#b26a00; } .tag.low { background:#dcf5e3; color:#2b8a3e; }
+  .tag.escalated { background:#ffe3e3; color:#c92a2a; } .tag.auto_resolved { background:#dcf5e3; color:#2b8a3e; } .tag.closed { background:#e0e7ff; color:#3b5bdb; }
+  button { border:1px solid var(--line); background:#fff; border-radius:8px; padding:4px 10px; cursor:pointer; font-size:12px; } button:hover { border-color:var(--brand); }
+  .scroll { overflow-x:auto; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><h1>📊 Helpdesk Admin Dashboard</h1><a href="/">← Back to chat</a></header>
+  <div class="kpis" id="kpis"></div>
+  <div class="grid">
+    <div class="card"><h2>Tickets by category</h2><div id="cat"></div></div>
+    <div class="card"><h2>Tickets by status</h2><div id="sta"></div></div>
+    <div class="card"><h2>Tickets by priority</h2><div id="pri"></div></div>
+  </div>
+  <div class="card">
+    <div class="toolbar"><h2 style="margin:0">Tickets</h2>
+      <select id="flt"><option value="">All</option><option value="escalated">Escalated (needs human)</option>
+        <option value="auto_resolved">Auto-resolved</option><option value="auto_answered">Awaiting feedback</option><option value="closed">Closed by technician</option></select></div>
+    <div class="scroll"><table><thead><tr><th>#</th><th>Time</th><th>User</th><th>Issue</th><th>Category</th><th>Priority</th><th>Conf.</th><th>Status</th><th>Resolution / action</th></tr></thead>
+    <tbody id="rows"></tbody></table></div>
+  </div>
+</div>
+<script>
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const bars = (el, obj) => {
+  const max = Math.max(1, ...Object.values(obj));
+  document.getElementById(el).innerHTML = Object.entries(obj).sort((a,b)=>b[1]-a[1]).map(([k,v]) =>
+    `<div class="bar"><span class="n">${esc(k)}</span><span class="t"><span class="f" style="display:block;width:${100*v/max}%"></span></span><span class="c">${v}</span></div>`).join('') || '<span style="color:#6b7385;font-size:13px">No data yet</span>';
+};
+async function load() {
+  const s = await (await fetch('/api/stats')).json();
+  const k = [[s.total,'Total tickets'],[s.auto_resolution_rate+'%','Auto-resolution rate'],[s.escalation_rate+'%','Escalation rate'],
+             [s.by_status.escalated||0,'Waiting for a human'],[Math.round(s.avg_confidence*100)+'%','Avg. confidence'],[s.feedback_helpful+' / '+s.feedback_not_helpful,'👍 / 👎 feedback']];
+  document.getElementById('kpis').innerHTML = k.map(([v,l]) => `<div class="card kpi"><div class="v">${v}</div><div class="l">${l}</div></div>`).join('');
+  bars('cat', s.by_category); bars('sta', s.by_status); bars('pri', s.by_priority);
+  const rows = await (await fetch('/api/tickets' + (flt.value ? '?status=' + flt.value : ''))).json();
+  document.getElementById('rows').innerHTML = rows.map(t => `<tr>
+    <td>${t.id}</td><td>${esc(t.created_at)}</td><td>${esc(t.username || '-')}</td><td>${esc(t.text)}</td><td>${esc(t.category)}</td>
+    <td><span class="tag ${t.priority}">${t.priority}</span></td><td>${Math.round((t.confidence||0)*100)}%</td>
+    <td><span class="tag ${t.status}">${t.status}</span></td>
+    <td>${esc(t.resolution)} ${t.status==='escalated' ? `<br><button onclick="closeT(${t.id})">Mark resolved</button>` : ''}</td></tr>`).join('');
+}
+async function closeT(id) {
+  const note = prompt('Resolution note for ticket #' + id + ':', 'Fixed by technician');
+  if (note === null) return;
+  await fetch(`/api/tickets/${id}/close`, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({note})});
+  load();
+}
+const flt = document.getElementById('flt'); flt.onchange = load; load(); setInterval(load, 8000);
+</script>
+</body>
+</html>

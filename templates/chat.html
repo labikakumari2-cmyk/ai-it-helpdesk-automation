@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IT Helpdesk Assistant</title>
+<style>
+  :root { --bg:#f4f6fb; --card:#fff; --ink:#1c2333; --muted:#6b7385; --brand:#3b5bdb; --bot:#eef1fa; --line:#e2e6f0; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--ink); }
+  .wrap { max-width:760px; margin:0 auto; height:100vh; display:flex; flex-direction:column; padding:16px; }
+  header { display:flex; justify-content:space-between; align-items:center; padding:4px 4px 12px; }
+  header h1 { font-size:18px; margin:0; }
+  header a { color:var(--brand); font-size:14px; text-decoration:none; }
+  #log { flex:1; overflow-y:auto; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px; }
+  .msg { max-width:85%; margin:0 0 12px; padding:10px 14px; border-radius:14px; line-height:1.5; font-size:15px; white-space:pre-wrap; }
+  .bot { background:var(--bot); border-bottom-left-radius:4px; }
+  .me { background:var(--brand); color:#fff; margin-left:auto; border-bottom-right-radius:4px; }
+  .meta { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+  .chip { font-size:12px; padding:2px 8px; border-radius:999px; background:#fff; border:1px solid var(--line); color:var(--muted); }
+  .chip.high { color:#c92a2a; border-color:#f3b7b7; } .chip.medium { color:#b26a00; border-color:#f1d49b; } .chip.low { color:#2b8a3e; border-color:#b6e0c0; }
+  ol { margin:8px 0 0; padding-left:20px; } li { margin:4px 0; }
+  .fb { margin-top:10px; display:flex; gap:8px; align-items:center; font-size:14px; }
+  .fb button { border:1px solid var(--line); background:#fff; border-radius:8px; padding:5px 12px; cursor:pointer; font-size:13px; }
+  .fb button:hover { border-color:var(--brand); }
+  .quick { display:flex; flex-wrap:wrap; gap:8px; padding:10px 0 0; }
+  .quick button { border:1px solid var(--line); background:#fff; border-radius:999px; padding:6px 12px; font-size:13px; cursor:pointer; color:var(--ink); }
+  .quick button:hover { border-color:var(--brand); color:var(--brand); }
+  form { display:flex; gap:8px; padding-top:12px; }
+  input { flex:1; padding:12px 14px; border:1px solid var(--line); border-radius:12px; font-size:15px; outline:none; }
+  input:focus { border-color:var(--brand); }
+  form button { background:var(--brand); color:#fff; border:0; border-radius:12px; padding:0 20px; font-size:15px; cursor:pointer; }
+  strong { font-weight:600; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><h1>🛠️ IT Helpdesk Assistant</h1><a href="/admin">Admin dashboard →</a></header>
+  <div id="log"></div>
+  <div class="quick" id="quick"></div>
+  <form id="f"><input id="t" placeholder="Describe your IT problem…" autocomplete="off" autofocus><button>Send</button></form>
+</div>
+<script>
+const log = document.getElementById('log'), input = document.getElementById('t');
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+
+function add(html, who) {
+  const d = document.createElement('div');
+  d.className = 'msg ' + who; d.innerHTML = html;
+  log.appendChild(d); log.scrollTop = log.scrollHeight; return d;
+}
+
+function render(r) {
+  let h = md(r.reply);
+  if (r.steps && r.steps.length) h += '<ol>' + r.steps.map(s => '<li>' + esc(s) + '</li>').join('') + '</ol>';
+  const chips = [];
+  if (r.category) chips.push('<span class="chip">' + esc(r.category) + '</span>');
+  if (r.priority) chips.push('<span class="chip ' + r.priority + '">' + r.priority + ' priority</span>');
+  if (r.confidence != null) chips.push('<span class="chip">confidence ' + Math.round(r.confidence * 100) + '%</span>');
+  if (r.ticket_id) chips.push('<span class="chip">ticket #' + r.ticket_id + '</span>');
+  if (chips.length) h += '<div class="meta">' + chips.join('') + '</div>';
+  const d = add(h, 'bot');
+  if (r.needs_feedback && r.ticket_id) {
+    const fb = document.createElement('div'); fb.className = 'fb';
+    fb.innerHTML = 'Did this solve your problem? <button data-v="1">👍 Yes</button><button data-v="0">👎 No</button>';
+    fb.onclick = async e => {
+      if (!e.target.dataset.v) return;
+      fb.remove();
+      const res = await fetch('/api/feedback', {method:'POST', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({ticket_id: r.ticket_id, resolved: e.target.dataset.v === '1'})});
+      add(md((await res.json()).reply), 'bot');
+    };
+    d.appendChild(fb);
+  }
+}
+
+async function send(text) {
+  text = text.trim(); if (!text) return;
+  add(esc(text), 'me'); input.value = '';
+  const wait = add('…', 'bot');
+  try {
+    const res = await fetch('/api/chat', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({message: text})});
+    wait.remove(); render(await res.json());
+  } catch (e) { wait.textContent = 'Network error, please try again.'; }
+}
+
+document.getElementById('f').onsubmit = e => { e.preventDefault(); send(input.value); };
+['VPN is not connecting', 'Reset my password', 'Printer is offline', 'Outlook cannot send emails', 'I got a phishing email', 'Laptop screen flickering']
+  .forEach(q => { const b = document.createElement('button'); b.textContent = q; b.onclick = () => send(q); document.getElementById('quick').appendChild(b); });
+render({reply: "Hi! I'm your **IT Helpdesk assistant**. Describe your problem and I'll fix it or pass it to a technician. I can also reset passwords and unlock accounts (demo users: rahul01, priya02, amit03, neha04)."});
+</script>
+</body>
+</html>

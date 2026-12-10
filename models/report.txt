@@ -1,0 +1,28 @@
+== TF-IDF + Logistic Regression: classification report (20% test split) ==
+                precision    recall  f1-score   support
+
+account_access      1.000     1.000     1.000        40
+         email      1.000     1.000     1.000        40
+      hardware      1.000     1.000     1.000        40
+       network      1.000     1.000     1.000        40
+       printer      1.000     1.000     1.000        40
+      security      1.000     1.000     1.000        40
+      software      1.000     1.000     1.000        40
+
+      accuracy                          1.000       280
+     macro avg      1.000     1.000     1.000       280
+  weighted avg      1.000     1.000     1.000       280
+
+Confusion matrix (rows=true, cols=predicted)
+classes: account_access, email, hardware, network, printer, security, software
+ account_access: [np.int64(40), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0)]
+          email: [np.int64(0), np.int64(40), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0)]
+       hardware: [np.int64(0), np.int64(0), np.int64(40), np.int64(0), np.int64(0), np.int64(0), np.int64(0)]
+        network: [np.int64(0), np.int64(0), np.int64(0), np.int64(40), np.int64(0), np.int64(0), np.int64(0)]
+        printer: [np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(40), np.int64(0), np.int64(0)]
+       security: [np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(40), np.int64(0)]
+       software: [np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(40)]
+
+Hand-written tickets misclassified: 2
+  'can't get online on my laptop since this morning' true=network predicted=hardware
+  'need matlab installed for my project work' true=software predicted=email

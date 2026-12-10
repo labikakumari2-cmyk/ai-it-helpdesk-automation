@@ -1,0 +1,17 @@
+model,dataset,threshold,auto_answered_pct,escalated_pct,accuracy_of_auto_answers_pct
+embed_lr,test split,0.2,100.0,0.0,100.0
+embed_lr,test split,0.3,100.0,0.0,100.0
+embed_lr,test split,0.4,100.0,0.0,100.0
+embed_lr,test split,0.5,99.6,0.4,100.0
+embed_lr,test split,0.6,98.9,1.1,100.0
+embed_lr,test split,0.7,98.9,1.1,100.0
+embed_lr,test split,0.8,98.6,1.4,100.0
+embed_lr,test split,0.9,92.9,7.1,100.0
+embed_lr,hand-written,0.2,100.0,0.0,100.0
+embed_lr,hand-written,0.3,100.0,0.0,100.0
+embed_lr,hand-written,0.4,100.0,0.0,100.0
+embed_lr,hand-written,0.5,100.0,0.0,100.0
+embed_lr,hand-written,0.6,100.0,0.0,100.0
+embed_lr,hand-written,0.7,100.0,0.0,100.0
+embed_lr,hand-written,0.8,92.9,7.1,100.0
+embed_lr,hand-written,0.9,78.6,21.4,100.0

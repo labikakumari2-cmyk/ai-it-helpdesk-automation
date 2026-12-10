@@ -1,0 +1,311 @@
+[
+  {
+    "id": "net-wifi", "category": "network",
+    "title": "Fix WiFi connection problems",
+    "keywords": "wifi wi-fi wireless network disconnecting dropping slow cannot connect signal",
+    "steps": [
+      "Turn WiFi off and on again (or toggle Airplane mode).",
+      "Forget the WiFi network, then reconnect and re-enter the password.",
+      "Restart your laptop and check whether other devices connect to the same WiFi.",
+      "Move closer to the access point; thick walls and crowded areas weaken the signal.",
+      "Run the Windows network troubleshooter: Settings > Network & Internet > Network troubleshooter.",
+      "If it still fails, reply with your location and the WiFi name so IT can check the access point."
+    ]
+  },
+  {
+    "id": "net-vpn", "category": "network",
+    "title": "VPN will not connect or keeps dropping",
+    "keywords": "vpn error 809 not connecting disconnects remote work from home tunnel",
+    "steps": [
+      "Confirm your normal internet works first (open any website).",
+      "Fully quit and restart the VPN client, then try again.",
+      "Check your username, password and MFA code are correct.",
+      "Try a different VPN server or gateway from the list.",
+      "For error 809: your home router may be blocking UDP ports 500 and 4500 - enable IPsec/VPN passthrough or try a mobile hotspot.",
+      "Disconnect any other VPN or proxy software running on your device."
+    ]
+  },
+  {
+    "id": "net-internet", "category": "network",
+    "title": "No internet, slow internet or DNS errors",
+    "keywords": "no internet slow dns websites not loading ethernet lan cable router lagging ping",
+    "steps": [
+      "Restart the laptop and, if it is your own router, restart the router too.",
+      "Try a different website and a different device to see if the problem is only your machine.",
+      "Open Command Prompt and run: ipconfig /flushdns",
+      "If you use a LAN cable, re-plug it or try another wall port.",
+      "Check Settings > Network > Proxy and switch off any proxy you do not recognise.",
+      "Video calls lagging? Close heavy downloads and cloud-sync apps while on the call."
+    ]
+  },
+  {
+    "id": "net-share", "category": "network",
+    "title": "Intranet site or network drive not reachable",
+    "keywords": "intranet network drive shared drive not accessible portal times out map drive",
+    "steps": [
+      "If you are off-campus or at home, connect to the VPN first.",
+      "Check that the drive path or site address is typed correctly.",
+      "Re-map the drive: in Command Prompt run 'net use' to see current drives and reconnect it.",
+      "Run: ipconfig /flushdns and retry.",
+      "If it says access denied, you may need permission - raise an access request with your manager's approval."
+    ]
+  },
+  {
+    "id": "acc-reset", "category": "account_access",
+    "title": "Reset your password or unlock your account",
+    "keywords": "forgot password reset password expired locked account unlock too many attempts",
+    "steps": [
+      "Type 'reset my password' (or 'unlock my account') in this chat and I can do it for you after a quick verification code.",
+      "Alternatively use the self-service password portal and choose 'Forgot password'.",
+      "Choose a password with at least 10 characters, mixing upper-case, lower-case, numbers and a symbol.",
+      "Do not reuse an old password; it will be rejected."
+    ]
+  },
+  {
+    "id": "acc-login", "category": "account_access",
+    "title": "Cannot log in to a portal or application",
+    "keywords": "cannot login sign in invalid credentials portal sso erp lms domain username",
+    "steps": [
+      "Check Caps Lock and that you are using the correct username format (for example firstname.l).",
+      "Try an incognito/private browser window, or clear your browser cache and cookies.",
+      "Make sure your account is not locked - type 'unlock my account' here if unsure.",
+      "If your password recently changed, sign out of all devices and sign in again with the new one.",
+      "Still failing? Tell me which system you are logging in to and the exact error message."
+    ]
+  },
+  {
+    "id": "acc-mfa", "category": "account_access",
+    "title": "MFA or OTP code not arriving",
+    "keywords": "mfa otp two factor code not coming authenticator new phone sms verification",
+    "steps": [
+      "Check your phone has network signal and that SMS is not blocked.",
+      "For authenticator apps, set your phone date and time to 'automatic' - wrong time makes codes invalid.",
+      "Use one of your saved backup codes if you have them.",
+      "Changed your phone? The authenticator must be re-registered, which needs identity verification by IT."
+    ]
+  },
+  {
+    "id": "acc-access", "category": "account_access",
+    "title": "Request access to a system or shared folder",
+    "keywords": "need access permission shared folder give me access request rights authorisation",
+    "steps": [
+      "Access is granted by the system owner after your manager approves.",
+      "Send the system or folder name, the access level needed (read or edit) and a one-line reason.",
+      "Standard requests are usually completed within one working day.",
+      "Administrator rights on laptops are not given; use Software Center for approved installs instead."
+    ]
+  },
+  {
+    "id": "sw-install", "category": "software",
+    "title": "Install approved software",
+    "keywords": "install software application program setup need licence python matlab autocad visual studio",
+    "steps": [
+      "Open Software Center (Start menu) and search for the application - approved apps install in one click.",
+      "If it is not listed, send the software name, version and the reason you need it.",
+      "Paid software needs manager approval before a licence is assigned.",
+      "Do not download installers from unknown websites; they may carry malware."
+    ]
+  },
+  {
+    "id": "sw-crash", "category": "software",
+    "title": "Application crashes, freezes or is not responding",
+    "keywords": "crash crashing freezing freeze not responding hang error startup not opening excel teams zoom chrome",
+    "steps": [
+      "Close the app completely (Task Manager > End task) and reopen it.",
+      "Restart the laptop and install pending updates for the app.",
+      "Repair it: Settings > Apps > Installed apps > select the app > Modify/Repair.",
+      "Make sure you have at least 10 GB free disk space and close other heavy programs.",
+      "If it still crashes, uninstall and reinstall from Software Center, then tell me the exact error text."
+    ]
+  },
+  {
+    "id": "sw-license", "category": "software",
+    "title": "Software licence expired or activation failed",
+    "keywords": "license licence expired activation key renew subscription unlicensed product",
+    "steps": [
+      "Sign out of the application and sign in again with your official work or college account.",
+      "Check the licence is assigned to you: open the application's Account page.",
+      "If it says expired, send the software name and your username so a licence renewal can be requested."
+    ]
+  },
+  {
+    "id": "sw-update", "category": "software",
+    "title": "Update stuck or failed",
+    "keywords": "update stuck failed windows update installing percent restart upgrade",
+    "steps": [
+      "Leave the laptop plugged in and give the update 30 minutes - it may just be slow.",
+      "Restart the laptop and try again.",
+      "Free up at least 10 GB of disk space.",
+      "Run the Windows Update troubleshooter: Settings > System > Troubleshoot > Other troubleshooters."
+    ]
+  },
+  {
+    "id": "hw-power", "category": "hardware",
+    "title": "Laptop or desktop will not turn on",
+    "keywords": "laptop not turning on won't power on dead no power black screen charger boot",
+    "steps": [
+      "Plug in the charger, try a different wall socket and check the charging light.",
+      "Hold the power button for 30 seconds, release it, then press once to start.",
+      "Unplug all USB devices and external monitors, then try again.",
+      "If there are no lights or sounds at all, the device needs a hardware check - tell me your asset tag and location."
+    ]
+  },
+  {
+    "id": "hw-display", "category": "hardware",
+    "title": "Screen flickering or monitor shows no signal",
+    "keywords": "screen flickering display monitor no signal cracked black blank cable hdmi webcam",
+    "steps": [
+      "Re-seat both ends of the HDMI/DisplayPort cable and try another cable or port.",
+      "Press Windows + P and choose 'Duplicate' or 'PC screen only'.",
+      "Update the graphics driver from Windows Update or the manufacturer's website.",
+      "Try the monitor with another computer to find out which device is faulty.",
+      "A cracked screen cannot be fixed with settings - it needs a hardware repair ticket."
+    ]
+  },
+  {
+    "id": "hw-peripheral", "category": "hardware",
+    "title": "Keyboard, mouse, USB or headset not working",
+    "keywords": "keyboard keys mouse not responding usb port not detecting headset microphone mic peripheral",
+    "steps": [
+      "Unplug the device, wait 10 seconds and plug it into a different port.",
+      "Wireless devices: replace the batteries and re-pair the device.",
+      "Open Device Manager and look for warning icons; right-click the device and choose Update driver.",
+      "For microphone problems check Settings > Privacy > Microphone and the selected input device.",
+      "Test the device on another computer; if it fails there too, it needs replacing."
+    ]
+  },
+  {
+    "id": "hw-battery", "category": "hardware",
+    "title": "Battery drains fast or laptop overheating",
+    "keywords": "battery drains fast overheating hot fan loud noisy slow performance",
+    "steps": [
+      "Keep the laptop on a hard flat surface and make sure the vents are not blocked.",
+      "Close heavy background apps (Task Manager > sort by CPU).",
+      "Create a battery report: run 'powercfg /batteryreport' in Command Prompt and look at design vs full-charge capacity.",
+      "If battery health is below about 60 percent, raise a battery replacement request."
+    ]
+  },
+  {
+    "id": "mail-sendrecv", "category": "email",
+    "title": "Outlook cannot send or receive email",
+    "keywords": "outlook cannot send receive email emails outbox stuck external senders not opening password prompt",
+    "steps": [
+      "Check Outlook is not in 'Work Offline' mode (Send/Receive tab).",
+      "Emails stuck in Outbox? Remove or shrink large attachments (limit is usually 20 MB) and resend.",
+      "Close Outlook and reopen it; if it will not start, hold Ctrl while opening to start in Safe Mode.",
+      "Not receiving mail from outside? Check the Junk folder and ask the sender to resend; send me the sender address.",
+      "If Outlook keeps asking for a password, sign out of the account and sign in again."
+    ]
+  },
+  {
+    "id": "mail-full", "category": "email",
+    "title": "Mailbox is full",
+    "keywords": "mailbox full quota storage archive deleted items cleanup",
+    "steps": [
+      "Empty the Deleted Items and Junk folders.",
+      "Use File > Tools > Mailbox Cleanup to find and remove the largest emails.",
+      "Archive old email to an archive file (File > Info > Cleanup Tools > Archive).",
+      "If you need a larger mailbox for work reasons, ask for a quota increase with your manager's approval."
+    ]
+  },
+  {
+    "id": "mail-sync", "category": "email",
+    "title": "Email or calendar not syncing, phone setup, shared mailbox",
+    "keywords": "calendar invites sync phone mobile set up email shared mailbox out of office meeting",
+    "steps": [
+      "On your phone remove the work account and add it again; make sure the mail app is up to date.",
+      "Calendar missing meetings? Check that the correct calendars are ticked and that sync is turned on.",
+      "Shared mailbox missing? Permission can take up to an hour to appear; restart Outlook after that.",
+      "Out-of-office not working? Re-enable it under File > Automatic Replies and set the date range."
+    ]
+  },
+  {
+    "id": "prn-offline", "category": "printer",
+    "title": "Printer offline or not printing",
+    "keywords": "printer not printing offline print job stuck queue spooler",
+    "steps": [
+      "Check the printer is switched on, has paper and shows no error on its display.",
+      "Cancel all stuck jobs: Settings > Printers & scanners > your printer > Open print queue > Cancel all.",
+      "Make sure the printer is not set to 'Use Printer Offline' and is set as your default.",
+      "Restart the print service: open Command Prompt as administrator and run 'net stop spooler' then 'net start spooler'.",
+      "Still offline? Tell me the printer name and its location."
+    ]
+  },
+  {
+    "id": "prn-quality", "category": "printer",
+    "title": "Blank, faded or streaky prints; scanner problems",
+    "keywords": "printer blank pages faded toner low streaks scanner scan to email quality",
+    "steps": [
+      "Remove the toner cartridge, shake it gently and put it back.",
+      "Run the printer's 'Clean printhead/drum' option and print a test page.",
+      "Faded prints usually mean low toner - tell me the printer location so a new cartridge can be fitted.",
+      "Scan-to-email failing? Re-enter your email address on the printer panel and check the scan size limit."
+    ]
+  },
+  {
+    "id": "prn-jam", "category": "printer",
+    "title": "Paper jam or printer noise",
+    "keywords": "paper jam jamming noise grinding tray stuck",
+    "steps": [
+      "Switch the printer off and unplug it.",
+      "Open all trays and covers and pull the jammed paper out slowly in the direction of the paper path.",
+      "Check that no torn pieces remain and that the paper is dry, not curled and the correct size.",
+      "Do not overfill the tray. If jams repeat, a roller may need servicing - raise a ticket."
+    ]
+  },
+  {
+    "id": "prn-add", "category": "printer",
+    "title": "Add a network printer or get access to one",
+    "keywords": "add network printer install printer driver need access to printer connect",
+    "steps": [
+      "Go to Settings > Printers & scanners > Add device, then choose 'Add manually' if it is not found.",
+      "Enter the printer's IP address or print-server path (printed on a label on the printer).",
+      "Install the suggested driver and print a test page.",
+      "If you get 'access denied', ask for printer access through an access request."
+    ]
+  },
+  {
+    "id": "sec-phish", "category": "security",
+    "title": "Suspicious or phishing email",
+    "keywords": "phishing suspicious email link clicked bank details scam fake attachment",
+    "steps": [
+      "Do NOT click any more links, open attachments or reply to the email.",
+      "Use the 'Report Phishing' button in Outlook, or forward the email as an attachment to the IT security mailbox.",
+      "If you already clicked or entered a password: change that password immediately and tell the security team.",
+      "Disconnect from the network if you downloaded or opened any file."
+    ]
+  },
+  {
+    "id": "sec-malware", "category": "security",
+    "title": "Virus, malware or ransomware suspected",
+    "keywords": "virus malware ransomware encrypted files ransom message antivirus detected trojan infected pop up",
+    "steps": [
+      "Disconnect from the network right away: turn off WiFi and unplug the LAN cable.",
+      "Do not pay or contact anyone who demands a ransom, and do not delete any files.",
+      "Leave the computer as it is and write down what the screen message says (a photo is fine).",
+      "Do not plug in USB drives. Wait for the security team to contact you."
+    ]
+  },
+  {
+    "id": "sec-lost", "category": "security",
+    "title": "Lost or stolen laptop or phone",
+    "keywords": "lost stolen laptop phone device missing company data theft",
+    "steps": [
+      "Report it immediately so the device can be locked and remotely wiped.",
+      "Change your passwords from another device, starting with email and any password manager.",
+      "If it was stolen, file a police report and share the report number with IT.",
+      "Tell us what data was on the device (files, saved passwords, customer data)."
+    ]
+  },
+  {
+    "id": "sec-account", "category": "security",
+    "title": "Suspicious login or hacked account",
+    "keywords": "hacked account compromised suspicious login alert another country unknown device unauthorised access",
+    "steps": [
+      "Change your password now from a device you trust.",
+      "Sign out of all sessions and revoke unknown devices in your account security page.",
+      "Make sure multi-factor authentication is switched on.",
+      "Check your mailbox for unknown forwarding rules and tell the security team."
+    ]
+  }
+]
