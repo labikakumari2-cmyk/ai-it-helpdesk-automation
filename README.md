@@ -3,13 +3,49 @@
 A chatbot that understands IT problems typed in plain English, fixes the common ones
 automatically, and escalates everything else to a human technician.
 
+**Tech:** Python, Flask, scikit-learn, sentence-transformers, SQLite, HTML/JS
+
+## Screenshots
+
+| Chat: classified ticket with fix steps | Password-reset automation (OTP) |
+|---|---|
+| ![Chat](docs/chat.png) | ![Password reset](docs/password-reset.png) |
+
+| Admin dashboard | Model comparison / threshold experiment |
+|---|---|
+| ![Dashboard](docs/dashboard.png) | ![Threshold experiment](results/threshold_experiment.png) |
+
+## Results
+
+Models were compared on a 20% held-out split, 5-fold cross-validation, and a separate set of
+28 hand-written tickets whose wording differs from the training data (the more realistic test).
+
+| Model | CV macro-F1 | Hand-written accuracy |
+|---|---|---|
+| TF-IDF + Naive Bayes | 0.999 | 89.3% (25/28) |
+| TF-IDF + Logistic Regression | 0.999 | 92.9% (26/28) |
+| TF-IDF + Linear SVM | 1.000 | 92.9% (26/28) |
+| **Sentence embeddings + Logistic Regression** | 0.998 | **100% (28/28)** |
+
+Embeddings handle paraphrases ("can't get online" -> network) that keyword-based TF-IDF misses.
+Trade-off: about 7 ms per ticket instead of well under 1 ms.
+
+## Limitations (honest notes)
+
+* The training data is **synthetic** (generated from templates), so the near-100% split scores only
+  show the pipeline works; the 28-sentence hand-written set is small. `prepare_dataset.py` converts a
+  real ticket dataset (e.g. from Kaggle) for retraining.
+* SMS delivery and the user directory are **simulated** (demo users, OTP shown in chat in demo mode).
+* The classifier always picks its closest category, so off-topic text is escalated by the confidence
+  and knowledge-base similarity gates rather than labelled "unknown".
+
 ## Quick start
 
 ```bash
 pip install -r requirements.txt
 python generate_data.py     # 1) create the synthetic ticket dataset  (data/tickets.csv)
 python train.py             # 2) train + compare 3 models, saves models/classifier.joblib
-python test_helpdesk.py     # 3) (optional) run the 11 automated tests
+python test_helpdesk.py     # 3) (optional) run the 12 automated tests
 python app.py               # 4) start the app
 ```
 
